@@ -81,6 +81,16 @@ final readonly class ThemeTokens
         }
         $this->values = $groups;
 
+        $mono = $this->value(TokenGroup::Typography, CodeTokens::FONT);
+        if ($mono !== null && preg_match('/(?:^|,)\s*monospace\s*$/', $mono) !== 1) {
+            throw new InvalidValueException(sprintf(
+                'typography must end "%s" with the generic family monospace, so code stays in a monospace font when the others are missing.',
+                CodeTokens::FONT,
+            ));
+        }
+        CodeTokens::defined($colors);
+        ScrimTokens::check($colors, $this->value(TokenGroup::Hero, ScrimTokens::OPACITY));
+
         $this->contrast = Guard::listOf($contrast, ColorPair::class, 'contrast');
         foreach ($this->contrast as $pair) {
             foreach ([$pair->foreground, $pair->background] as $name) {
@@ -123,13 +133,14 @@ final readonly class ThemeTokens
 
     /**
      * Every pair core checks for contrast: the theme's own `contrast` pairs, then the chart pairs
-     * ({@see ChartTokens::contrastPairs()}).
+     * ({@see ChartTokens::contrastPairs()}) and the code pairs ({@see CodeTokens::contrastPairs()}). The scrim isn't a
+     * pair: core measures it over any picture ({@see ScrimTokens}).
      *
      * @return list<ColorPair>
      */
     public function checkedPairs(): array
     {
-        return [...$this->contrast, ...$this->chart->contrastPairs($this->colors)];
+        return [...$this->contrast, ...$this->chart->contrastPairs($this->colors), ...CodeTokens::contrastPairs($this->colors)];
     }
 
     private function known(string $name, string $where): void

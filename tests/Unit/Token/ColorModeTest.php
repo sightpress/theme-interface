@@ -38,7 +38,7 @@ final class ColorModeTest extends TestCase
     public function testTokenGroups(): void
     {
         self::assertSame(
-            ['font', 'space', 'radius', 'focus'],
+            ['font', 'space', 'radius', 'focus', 'hero'],
             array_map(static fn (TokenGroup $group): string => $group->cssPrefix(), TokenGroup::cases()),
         );
         self::assertSame(['size-base'], TokenGroup::Typography->requiredTokens());

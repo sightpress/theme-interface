@@ -67,6 +67,14 @@ final class RequiredTemplatesTest extends TestCase
         self::assertSame(['title'], $own->requiredVariables());
     }
 
+    public function testEveryPageLayoutKnowsWhenTheContentHasTheTitle(): void
+    {
+        foreach ([...LayoutDefinition::required(), ...LayoutDefinition::standard()] as $layout) {
+            $variable = RequiredTemplates::forLayout($layout)->variable('title_in_content');
+            self::assertSame($layout->id !== LayoutDefinition::SEARCH, $variable !== null, $layout->id);
+        }
+    }
+
     public function testTheSearchPartialIsASearchLandmark(): void
     {
         $form = RequiredTemplates::find(RequiredTemplates::SEARCH_FORM);

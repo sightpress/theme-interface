@@ -1,18 +1,34 @@
 {
-  "$schema": "https://sightpress.org/schema/theme-interface/0.3/preview/page.schema.json",
-  "version": "0.3",
+  "$schema": "https://sightpress.org/schema/theme-interface/0.4/preview/page.schema.json",
+  "version": "0.4",
   "locale": "en-GB",
   "site": {
     "name": "Riverside Reading Room",
-    "tagline": "A small community library by the river, open six days a week."
+    "tagline": "A small community library by the river, open six days a week.",
+    "email": "hello@example.org",
+    "phone": "+44 20 7946 0018",
+    "address": "Riverside Reading Room\n12 Example Street\nLondon SE1 0AA",
+    "profiles": [
+      "https://www.facebook.com/example",
+      "https://www.instagram.com/example",
+      "https://mastodon.social/@example"
+    ]
   },
   "hero": {
-    "heading": "{{ theme.name }}",
-    "lead": "{{ theme.description }}",
-    "button": {
-      "label": "Download",
-      "accessible_name": "Download {{ theme.name }}",
-      "url": "{{ theme.download_url }}"
+    "type": "hero",
+    "version": 1,
+    "data": {
+      "heading": "{{ theme.name }}",
+      "lead": "{{ theme.description }}",
+      "layout": "text_only",
+      "heading_is_page_title": true,
+      "buttons": [
+        {
+          "text": "Download {{ theme.name }}",
+          "url": "{{ theme.download_url }}",
+          "style": "primary"
+        }
+      ]
     }
   },
   "sections": [
@@ -36,6 +52,42 @@
           }
         },
         {
+          "type": "list",
+          "version": 1,
+          "data": {
+            "style": "checklist",
+            "items": [
+              {
+                "text": "Bring your library card, if you have one",
+                "done": true
+              },
+              {
+                "text": "Choose a seat by the window"
+              },
+              {
+                "text": "Ask a volunteer for the large-print shelf"
+              }
+            ]
+          }
+        },
+        {
+          "type": "quote",
+          "version": 1,
+          "data": {
+            "text": "I came in from the rain and stayed for the whole afternoon.",
+            "name": "Amina Yusuf",
+            "role": "Reader since 2019"
+          }
+        },
+        {
+          "type": "callout",
+          "version": 1,
+          "data": {
+            "kind": "tip",
+            "html": "<p>The quietest hour is <strong>just after we open</strong>.</p>"
+          }
+        },
+        {
           "type": "call_to_action",
           "version": 1,
           "data": {
@@ -43,12 +95,42 @@
             "url": "#contact",
             "style": "primary"
           }
+        },
+        {
+          "type": "button_group",
+          "version": 1,
+          "data": {
+            "buttons": [
+              {
+                "text": "See the opening hours",
+                "url": "#media",
+                "style": "primary"
+              },
+              {
+                "text": "Meet the volunteers",
+                "url": "#contact",
+                "style": "secondary"
+              }
+            ]
+          }
+        },
+        {
+          "type": "divider",
+          "version": 1,
+          "data": {}
+        },
+        {
+          "type": "spacer",
+          "version": 1,
+          "data": {
+            "size": "small"
+          }
         }
       ]
     },
     {
       "id": "media",
-      "heading": "Pictures and files",
+      "heading": "Pictures, tables and files",
       "blocks": [
         {
           "type": "image",
@@ -57,6 +139,66 @@
             "media": "@picture",
             "alt": "Coloured bars, a soft gradient and circles: the reading room's test card.",
             "caption": "The poster in our front window."
+          }
+        },
+        {
+          "type": "table",
+          "version": 1,
+          "data": {
+            "caption": "Opening hours",
+            "row_headings": true,
+            "columns": [
+              {
+                "heading": "Day"
+              },
+              {
+                "heading": "Opens",
+                "align": "end"
+              },
+              {
+                "heading": "Closes",
+                "align": "end"
+              }
+            ],
+            "rows": [
+              {
+                "cells": [
+                  {
+                    "html": "Monday to Friday"
+                  },
+                  {
+                    "html": "10:00"
+                  },
+                  {
+                    "html": "18:00"
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "html": "Saturday"
+                  },
+                  {
+                    "html": "10:00"
+                  },
+                  {
+                    "html": "16:00"
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "html": "Sunday"
+                  },
+                  {
+                    "html": "<strong>Closed</strong>"
+                  },
+                  {}
+                ]
+              }
+            ]
           }
         },
         {
@@ -71,8 +213,40 @@
     },
     {
       "id": "layout",
-      "heading": "Side by side",
+      "heading": "Questions, side by side",
       "blocks": [
+        {
+          "type": "accordion",
+          "version": 1,
+          "data": {
+            "items": [
+              {
+                "title": "Getting here by bus",
+                "html": "<p>Routes 17 and 42 stop outside. The doors open on their own.</p>"
+              },
+              {
+                "title": "Getting here by car",
+                "html": "<p>There are two wide parking spaces behind the building.</p>"
+              }
+            ]
+          }
+        },
+        {
+          "type": "faq",
+          "version": 1,
+          "data": {
+            "items": [
+              {
+                "question": "Do I need a library card?",
+                "answer": "<p>No. Anyone can come in and read.</p>"
+              },
+              {
+                "question": "Can I bring my guide dog?",
+                "answer": "<p>Yes, and there is a water bowl by the door.</p>"
+              }
+            ]
+          }
+        },
         {
           "type": "columns",
           "version": 1,
@@ -150,9 +324,46 @@
       ]
     },
     {
+      "id": "code",
+      "heading": "Code",
+      "blocks": [
+        {
+          "type": "code",
+          "version": 1,
+          "data": {
+            "caption": "Is the reading room open? Ask our calendar.",
+            "line_numbers": true,
+            "variants": [
+              {
+                "language": "javascript",
+                "code": "const response = await fetch('/hours.json');\nconst hours = await response.json();\n\n// true while the door is open\nconsole.log(hours.open);",
+                "highlight_lines": "4-5"
+              },
+              {
+                "language": "php",
+                "code": "<?php\n\n$hours = json_decode(file_get_contents('hours.json'), true);\n\n// true while the door is open\nvar_dump($hours['open']);"
+              },
+              {
+                "language": "bash",
+                "label": "cURL",
+                "code": "curl https://example.org/hours.json"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
       "id": "contact",
       "heading": "Contact",
       "blocks": [
+        {
+          "type": "contact_details",
+          "version": 1,
+          "data": {
+            "opening_hours": "Monday to Friday, 10:00 to 18:00\nSaturday, 10:00 to 16:00"
+          }
+        },
         {
           "type": "contact_form",
           "version": 1,
@@ -161,6 +372,14 @@
             "subject": "A question about the reading room",
             "submit_text": "Send your question",
             "success_text": "Thank you. A volunteer answers within two days."
+          }
+        },
+        {
+          "type": "social_links",
+          "version": 1,
+          "data": {
+            "colour": "monochrome",
+            "text": "visible"
           }
         }
       ]

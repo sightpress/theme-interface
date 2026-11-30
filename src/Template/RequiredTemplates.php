@@ -104,6 +104,13 @@ final class RequiredTemplates
     {
         $title = new TemplateVariable('title', 'string', true, 'The page title, shown as the only <h1>.');
         $lead = new TemplateVariable('lead', 'string', false, 'A short summary shown under the title.');
+        $inContent = new TemplateVariable(
+            'title_in_content',
+            'bool',
+            false,
+            'True when the content starts with the page\'s <h1> (a hero block, since 0.4): the layout then leaves out '
+            . 'its own title and lead, and the band around them.',
+        );
         $updated = new TemplateVariable(
             'updated_at',
             'DateTimeInterface',
@@ -116,14 +123,14 @@ final class RequiredTemplates
                 $layout->template(),
                 TemplateKind::Layout,
                 'One column at a comfortable reading width: the title, the lead, then the content.',
-                [$title, $lead, $updated],
+                [$title, $lead, $inContent, $updated],
                 ['content'],
             ),
             LayoutDefinition::HOME => new TemplateDefinition(
                 $layout->template(),
                 TemplateKind::Layout,
                 'An introduction band with the title and lead, then the content at full page width.',
-                [$title, $lead, $updated],
+                [$title, $lead, $inContent, $updated],
                 ['hero', 'content'],
             ),
             LayoutDefinition::SEARCH => self::search($layout),
@@ -132,14 +139,14 @@ final class RequiredTemplates
                 TemplateKind::Layout,
                 'The title and lead, then the content with a side column in an <aside> named by its heading. On '
                 . 'narrow screens and at 200% zoom the side column follows the content.',
-                [$title, $lead, $updated],
+                [$title, $lead, $inContent, $updated],
                 ['content', 'aside'],
             ),
             default => new TemplateDefinition(
                 $layout->template(),
                 TemplateKind::Layout,
                 sprintf('The "%s" layout: the title as the only <h1>, the lead, then the content.', $layout->label),
-                [$title, $lead, $updated],
+                [$title, $lead, $inContent, $updated],
                 ['content'],
             ),
         };

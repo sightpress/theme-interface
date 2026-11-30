@@ -15,6 +15,9 @@ enum TokenGroup: string
     case Radius = 'radius';
     case Focus = 'focus';
 
+    /** Since 0.4: the opacity of the scrim ({@see ScrimTokens::OPACITY}). */
+    case Hero = 'hero';
+
     /**
      * Prefix of the group's CSS custom properties, without the leading `--`.
      */
@@ -25,6 +28,7 @@ enum TokenGroup: string
             self::Spacing => 'space',
             self::Radius => 'radius',
             self::Focus => 'focus',
+            self::Hero => 'hero',
         };
     }
 
@@ -37,7 +41,7 @@ enum TokenGroup: string
     {
         return match ($this) {
             self::Typography => ['size-base'],
-            self::Spacing, self::Radius, self::Focus => [],
+            self::Spacing, self::Radius, self::Focus, self::Hero => [],
         };
     }
 }

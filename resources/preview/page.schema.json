@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://sightpress.org/schema/theme-interface/0.3/preview/page.schema.json",
+  "$id": "https://sightpress.org/schema/theme-interface/0.4/preview/page.schema.json",
   "title": "SightPress theme preview page",
   "description": "The sample page core's theme:preview renders with a theme applied, to make the theme's screenshots and its static preview. Core supplies the header with the top navbar (skip link, site name, one link per section) and the footer; this file holds the hero and the sections. The blocks of every section, read in order, follow PreviewPage::BLOCK_ORDER, and every core block type appears exactly once outside a columns block. Media are named by role (@picture, @video, @captions, @audio, @document) and core supplies the files. Text may use the preview variables {{ theme.name }}, {{ theme.description }}, {{ theme.version }} and {{ theme.download_url }}, and no others.",
   "type": "object",
@@ -12,7 +12,7 @@
     },
     "version": {
       "description": "The theme-interface minor version this page belongs to.",
-      "const": "0.3"
+      "const": "0.4"
     },
     "locale": {
       "description": "Language of the text, a BCP 47 tag.",
@@ -20,9 +20,9 @@
       "pattern": "^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|\\d{3}))?$"
     },
     "site": {
-      "description": "The made-up site the page belongs to; core names the throwaway preview site after it.",
+      "description": "The made-up site the page belongs to; core names the throwaway preview site after it and fills in its profile (the contact details and social links blocks show it).",
       "type": "object",
-      "required": ["name", "tagline"],
+      "required": ["name", "tagline", "email", "phone", "address", "profiles"],
       "additionalProperties": false,
       "properties": {
         "name": {
@@ -30,40 +30,71 @@
         },
         "tagline": {
           "$ref": "#/$defs/text"
+        },
+        "email": {
+          "$ref": "#/$defs/text"
+        },
+        "phone": {
+          "$ref": "#/$defs/text"
+        },
+        "address": {
+          "$ref": "#/$defs/text"
+        },
+        "profiles": {
+          "description": "Addresses of the site's profiles on other sites.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "pattern": "^https://\\S+$"
+          }
         }
       }
     },
     "hero": {
-      "description": "The opening band, right after the navbar: the theme's name as the page's only <h1>, its description, and a Download button.",
-      "type": "object",
-      "required": ["heading", "lead", "button"],
-      "additionalProperties": false,
-      "properties": {
-        "heading": {
-          "const": "{{ theme.name }}"
+      "description": "The opening band, right after the navbar, first on the page: a hero block whose heading is the theme's name and the page's only <h1>, with its description and a Download button (the visible label is the whole name, WCAG 2.5.3).",
+      "allOf": [
+        {
+          "$ref": "#/$defs/block"
         },
-        "lead": {
-          "const": "{{ theme.description }}"
-        },
-        "button": {
-          "type": "object",
-          "required": ["label", "accessible_name", "url"],
-          "additionalProperties": false,
+        {
           "properties": {
-            "label": {
-              "description": "The visible label.",
-              "const": "Download"
+            "type": {
+              "const": "hero"
             },
-            "accessible_name": {
-              "description": "Starts with the visible label (WCAG 2.5.3 Label in Name).",
-              "const": "Download {{ theme.name }}"
-            },
-            "url": {
-              "const": "{{ theme.download_url }}"
+            "data": {
+              "required": ["heading", "lead", "heading_is_page_title", "buttons"],
+              "properties": {
+                "heading": {
+                  "const": "{{ theme.name }}"
+                },
+                "lead": {
+                  "const": "{{ theme.description }}"
+                },
+                "heading_is_page_title": {
+                  "const": true
+                },
+                "buttons": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1,
+                  "items": {
+                    "required": ["text", "url"],
+                    "properties": {
+                      "text": {
+                        "const": "Download {{ theme.name }}"
+                      },
+                      "url": {
+                        "const": "{{ theme.download_url }}"
+                      }
+                    }
+                  }
+                }
+              }
             }
           }
         }
-      }
+      ]
     },
     "sections": {
       "description": "The parts of the page, each with an <h2> and a navbar link to its id.",

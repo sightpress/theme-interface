@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://sightpress.org/schema/theme-interface/0.2/theme.schema.json",
+  "$id": "https://sightpress.org/schema/theme-interface/0.4/theme.schema.json",
   "title": "SightPress theme.json",
-  "description": "Design tokens of a SightPress theme. Core also checks what a schema can't: colors.light and colors.dark define the same colours, colors.more only changes known colours, contrast and chart name known colours, and every contrast pair has enough contrast in every colour mode.",
+  "description": "Design tokens of a SightPress theme. Core also checks what a schema can't: colors.light and colors.dark define the same colours, colors.more only changes known colours, contrast and chart name known colours, every contrast pair has enough contrast in every colour mode, typography.family-mono ends with monospace, the code colours (code-background, code-highlight, code-text, code-keyword, code-type, code-name, code-string, code-number, code-comment, code-attribute) are all defined or none is, and scrim and on-scrim too.",
   "type": "object",
   "required": ["name", "label", "version", "colors", "typography"],
   "additionalProperties": false,
@@ -64,6 +64,10 @@
       "$ref": "#/$defs/tokens"
     },
     "focus": {
+      "$ref": "#/$defs/tokens"
+    },
+    "hero": {
+      "description": "Since 0.4: scrim-opacity, the opacity (0 to 1) of the scrim core draws between a picture and the text on it, in the colour scrim with text in on-scrim.",
       "$ref": "#/$defs/tokens"
     },
     "contrast": {

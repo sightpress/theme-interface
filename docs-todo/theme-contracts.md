@@ -32,6 +32,20 @@ Accessibility:
   0.3 adds a "Find your way" section with `page_list` (as cards), `embed` (an OpenStreetMap map, which loads only
   when the reader asks) and `sign_language_video` (BL-2), and lets a sample block carry `styles` (a variant and
   shared options, as core stores them since BL-1).
+  0.4 has a sample of every block type in `BLOCK_ORDER`: the opening band is now a real `hero` block, and `list`,
+  `quote`, `callout`, `button_group`, `divider`, `spacer`, `table`, `accordion`, `faq`, `code`, `contact_details` and
+  `social_links` join. The made-up site has a profile (email, phone, address, profiles) for the last two. Core leaves
+  out samples of types it doesn't have yet.
+
+Block tokens (0.4), all optional:
+
+- Code: `typography.family-mono` must end with `monospace`; the `code-*` colours (`Token\CodeTokens`) are all
+  defined or none is, and then checked for 4.5:1 on `code-background` and `code-highlight`. Without them core uses
+  its own checked palette.
+- Hero scrim (`Token\ScrimTokens`): colours `scrim` and `on-scrim`, and `hero.scrim-opacity`. Core checks 4.5:1 over
+  any picture. Without them: white on black at 0.75.
+- Layouts get `title_in_content`: when true, the content starts with the page's `<h1>` (a hero), so the layout leaves
+  out its own title and lead. A layout that ignores it would show two `<h1>`s.
 
 - Pull request previews: reusable workflows `.github/workflows/theme-preview.yml` (artifact with the static
   preview, screenshots, axe report) and `theme-preview-comment.yml` (one sticky comment, text first), called by

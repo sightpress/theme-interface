@@ -10,8 +10,8 @@ use SightPress\Theme\Internal\Guard;
  * The sample page every theme is previewed with (`resources/preview/page.json`), shipped with this package.
  *
  * Core's `theme:preview` renders it through the real renderer with a theme applied and writes a static folder:
- * the theme's header with the top navbar (skip link, site name, one link per section), the hero (the theme's name,
- * its description and a Download button), the sections with one block of each core block type, from the most
+ * the theme's header with the top navbar (skip link, site name, one link per section), a `hero` block (the theme's
+ * name, its description and a Download button), the sections with one block of each core block type, from the most
  * essential to the most complex ({@see BLOCK_ORDER}), and the theme's footer. Every screenshot of a theme (the
  * theme picker, the docs gallery, the README, the preview of a pull request) is made from that page, so a theme
  * package ships no screenshot.
@@ -22,7 +22,7 @@ use SightPress\Theme\Internal\Guard;
 final class PreviewPage
 {
     /** The schema's `$id`; it changes with every minor release of this package that changes the page. */
-    public const string SCHEMA_ID = 'https://sightpress.org/schema/theme-interface/0.3/preview/page.schema.json';
+    public const string SCHEMA_ID = 'https://sightpress.org/schema/theme-interface/0.4/preview/page.schema.json';
 
     /**
      * Every block type the page can hold, in the order the page shows them: the essential ones first, the complex

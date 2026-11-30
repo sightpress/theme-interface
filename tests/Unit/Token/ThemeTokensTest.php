@@ -13,6 +13,8 @@ use SightPress\Theme\Token\ColorPair;
 use SightPress\Theme\Token\ColorTokens;
 use SightPress\Theme\Token\ColorUse;
 use SightPress\Theme\Token\ThemeTokens;
+use SightPress\Theme\Token\CodeTokens;
+use SightPress\Theme\Token\ScrimTokens;
 use SightPress\Theme\Token\TokenGroup;
 use SightPress\Theme\Internal\Guard;
 use PHPUnit\Framework\Attributes\UsesClass;
@@ -24,6 +26,8 @@ use PHPUnit\Framework\Attributes\UsesClass;
 #[UsesClass(ColorTokens::class)]
 #[UsesClass(ColorUse::class)]
 #[UsesClass(TokenGroup::class)]
+#[UsesClass(CodeTokens::class)]
+#[UsesClass(ScrimTokens::class)]
 final class ThemeTokensTest extends TestCase
 {
     public function testTokens(): void
@@ -59,6 +63,15 @@ final class ThemeTokensTest extends TestCase
         self::assertSame(ChartTokens::MARKS, $tokens->chart->series);
     }
 
+    public function testAMonospaceStackAndAScrim(): void
+    {
+        $tokens = new ThemeTokens(self::colors(), ['typography' => ['size-base' => '1rem', 'family-mono' => 'Menlo, monospace'], 'hero' => ['scrim-opacity' => '0.8']]);
+
+        self::assertSame('0.8', $tokens->value(TokenGroup::Hero, 'scrim-opacity'));
+        self::assertSame('hero', TokenGroup::Hero->cssPrefix());
+        self::assertSame('monospace', new ThemeTokens(self::colors(), ['typography' => ['size-base' => '1rem', 'family-mono' => 'monospace']])->value(TokenGroup::Typography, 'family-mono'));
+    }
+
     public function testCheckedPairsAreTheThemesThenTheCharts(): void
     {
         $text = new ColorPair('text', 'background', ColorUse::Text);
@@ -80,7 +93,7 @@ final class ThemeTokensTest extends TestCase
         yield 'unknown group' => [
             /** @phpstan-ignore argument.type */
             static fn (): ThemeTokens => new ThemeTokens(self::colors(), $typography + ['shadows' => []]),
-            'Unknown token group "shadows": use one of "typography", "spacing", "radius", "focus".',
+            'Unknown token group "shadows": use one of "typography", "spacing", "radius", "focus", "hero".',
         ];
         yield 'no base font size' => [
             static fn (): ThemeTokens => new ThemeTokens(self::colors(), ['typography' => ['line-height' => '1.5']]),
@@ -101,6 +114,14 @@ final class ThemeTokensTest extends TestCase
         yield 'value with a comment' => [
             static fn (): ThemeTokens => new ThemeTokens(self::colors(), $typography + ['focus' => ['width' => '3px /* x */']]),
             'focus.width is not valid ("3px /* x */")',
+        ];
+        yield 'code font without monospace' => [
+            static fn (): ThemeTokens => new ThemeTokens(self::colors(), ['typography' => ['size-base' => '1rem', 'family-mono' => 'Menlo, ui-monospace']]),
+            'typography must end "family-mono" with the generic family monospace',
+        ];
+        yield 'scrim that is no opacity' => [
+            static fn (): ThemeTokens => new ThemeTokens(self::colors(), $typography + ['hero' => ['scrim-opacity' => '75%']]),
+            'hero must give "scrim-opacity" as a number from 0 to 1',
         ];
         yield 'contrast not pairs' => [
             /** @phpstan-ignore argument.type */

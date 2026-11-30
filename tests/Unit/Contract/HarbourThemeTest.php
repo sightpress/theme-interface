@@ -21,6 +21,8 @@ use SightPress\Theme\ThemeSchema;
 use SightPress\Theme\Token\ColorMode;
 use SightPress\Theme\Token\ColorUse;
 use SightPress\Theme\Token\TokenGroup;
+use SightPress\Theme\Token\CodeTokens;
+use SightPress\Theme\Token\ScrimTokens;
 use SightPress\Theme\Internal\Guard;
 use SightPress\Theme\Template\TemplateFunction;
 use SightPress\Theme\Template\TemplateVariable;
@@ -53,6 +55,8 @@ use PHPUnit\Framework\Attributes\UsesClass;
 #[UsesClass(ColorUse::class)]
 #[UsesClass(ThemeTokens::class)]
 #[UsesClass(TokenGroup::class)]
+#[UsesClass(CodeTokens::class)]
+#[UsesClass(ScrimTokens::class)]
 final class HarbourThemeTest extends TestCase
 {
     private HarbourTheme $theme;

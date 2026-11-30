@@ -20,7 +20,7 @@ package and names its theme class in `composer.json`:
 ```json
 {
   "type": "sightpress-theme",
-  "require": { "sightpress/theme-interface": "^0.3" },
+  "require": { "sightpress/theme-interface": "^0.4" },
   "extra": { "sightpress": { "theme": "Acme\\Harbour\\HarbourTheme" } }
 }
 ```
@@ -38,7 +38,7 @@ package and names its theme class in `composer.json`:
   `translations/`.
 - `ThemeSchema` and `resources/theme.schema.json`: the JSON Schema (draft 2020-12) of `theme.json`.
 - `Token\ThemeTokens`: typed design tokens: `ColorTokens` for light and dark mode, each with "more contrast"
-  overrides (`ColorMode`); the `TokenGroup`s typography, spacing, radius and focus; the `ColorPair`s whose
+  overrides (`ColorMode`); the `TokenGroup`s typography, spacing, radius, focus and hero; the `ColorPair`s whose
   contrast core checks (`ColorUse`: 4.5:1 for text, 3:1 for interface colours, WCAG 2.2 AA); and `ChartTokens`:
   every theme defines `chart-1` to `chart-4` (lines and bars), `chart-grid` and `chart-text`, and core always
   checks the series colours (3:1) and the chart text (4.5:1) on `background` and `surface` (`checkedPairs()`).
