@@ -69,6 +69,11 @@ package and names its theme class in `composer.json`:
 The value objects check their values when they are built and throw `Exception\InvalidValueException` with a
 message that names the field and the rule.
 
+**Sites with one language show nothing about languages.** Core gives every template a `site` global, and
+`site.multilingual` is false on a site written in one language; `languages` is then always empty. A theme shows its
+language switcher (links with `hreflang`) only when `languages` is not empty, and core's theme check (`theme:validate`,
+and every apply) fails a theme that shows one on a one-language site.
+
 This package describes; core enforces. Core does the colour maths and contrast checks, discovers and validates
 installed themes, compiles the tokens to CSS custom properties and falls back to the default theme when a site's
 theme is missing.

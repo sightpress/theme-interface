@@ -61,7 +61,8 @@ final class RequiredTemplates
                         'list<array{code: string, name: string, url: string, current: bool}>',
                         false,
                         'The page in each published language, each named in its own language, for the language switcher; '
-                        . 'empty when there is only one.',
+                        . 'empty when there is only one, and always on a site with one language (site.multilingual is '
+                        . 'false): show the switcher only when it is not empty.',
                     ),
                     new TemplateVariable('search_action', 'string', false, 'Where the header\'s search form searches, while site search is on.'),
                     new TemplateVariable('messages', 'list<string>', false, 'Messages to show once, such as "Page saved".'),
