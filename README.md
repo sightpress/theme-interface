@@ -58,8 +58,13 @@ package and names its theme class in `composer.json`:
 - `Template\CorePartial`: the core partials a theme must include, such as the `<head>` partial with meta,
   canonical links and JSON-LD, so a theme can't drop them.
 - `Template\TemplateApi`: the Twig functions and filters core provides to theme templates (`asset`, `t`, `can`,
-  `csp_nonce`, `csrf_fields`, `current_locale`, `text_direction`, `user_datetime`, `user_date`). Templates use only
-  these and Twig's built-ins, and include only their own templates and the core partials.
+  `csp_nonce`, `csrf_fields`, `current_locale`, `text_direction`, `user_datetime`, `user_date`, and since 0.4 the
+  format ones: `format_date`, `format_time`, `format_datetime`, `format_number`, `format_percent`, `format_file_size`,
+  `format_money`, `month_name`, `weekday_name`, `first_day_of_week`, `date_example`). Templates use only these and
+  Twig's built-ins, and include only their own templates and the core partials. Dates and numbers are written in the
+  format locale: the page's language on public pages (the same for every visitor, so pages can be cached), the
+  person's admin language on account pages; money always in its own currency's format. Machine dates
+  (`<time datetime>`, JSON-LD) stay ISO 8601: `value|date('Y-m-d\\TH:i:s\\Z', 'UTC')`.
 
 The value objects check their values when they are built and throw `Exception\InvalidValueException` with a
 message that names the field and the rule.

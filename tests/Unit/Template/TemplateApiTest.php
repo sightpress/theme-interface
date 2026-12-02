@@ -23,10 +23,16 @@ final class TemplateApiTest extends TestCase
         $names = array_map(static fn (TemplateFunction $function): string => $function->name, TemplateApi::functions());
 
         self::assertSame(
-            ['asset', 't', 'can', 'csp_nonce', 'csrf_fields', 'current_locale', 'text_direction', 'user_datetime', 'user_date'],
+            [
+                'asset', 't', 'can', 'csp_nonce', 'csrf_fields', 'current_locale', 'text_direction', 'user_datetime', 'user_date',
+                'format_date', 'format_time', 'format_datetime', 'format_number', 'format_percent', 'format_file_size',
+                'format_money', 'month_name', 'weekday_name', 'first_day_of_week', 'date_example',
+            ],
             $names,
         );
         self::assertSame(TemplateFunctionKind::Filter, TemplateApi::function('user_date')?->kind);
+        self::assertSame(TemplateFunctionKind::Filter, TemplateApi::function('format_money')?->kind);
+        self::assertSame(TemplateFunctionKind::Function, TemplateApi::function('month_name')?->kind);
         self::assertSame(TemplateFunctionKind::Function, TemplateApi::function('asset')?->kind);
         self::assertSame('can(string permission): bool', TemplateApi::function('can')?->signature);
         self::assertNull(TemplateApi::function('dump_everything'));
