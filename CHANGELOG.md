@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.4.0](https://github.com/sightpress/theme-interface/compare/0.3.0...0.4.0) (2026-12-03)
+
+
+### Features
+
+* list core's date, number and money functions for themes (I-9) ([#16](https://github.com/sightpress/theme-interface/issues/16)) ([90ee6be](https://github.com/sightpress/theme-interface/commit/90ee6be67fc36b8240393efbc20fac03a1dba13e))
+* samples of every block type, code and scrim tokens, and title_in_content (TI-0.4) ([#14](https://github.com/sightpress/theme-interface/issues/14)) ([d8954dd](https://github.com/sightpress/theme-interface/commit/d8954dd0a7342aefb33bc10ece619a21c2f8d9c3))
+
+
+### Documentation
+
+* a site with one language gets no language switcher, and site.multilingual (I-10) ([#17](https://github.com/sightpress/theme-interface/issues/17)) ([7615d76](https://github.com/sightpress/theme-interface/commit/7615d7693244a0a16950966608084610badbc6fd))
+
 ## [0.3.0](https://github.com/sightpress/theme-interface/compare/0.2.1...0.3.0) (2026-11-26)
 
 
