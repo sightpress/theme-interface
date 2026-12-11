@@ -51,11 +51,11 @@ jobs:
       PR_NUMBER: ${{ github.event.pull_request.number || '0' }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
-      - uses: shivammathur/setup-php@v2
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ inputs.php-version }}
           extensions: gd, intl, sodium, exif, fileinfo, pdo_sqlite
@@ -70,7 +70,7 @@ jobs:
           [ -n "$COMPOSER_ROOT_VERSION" ] || unset COMPOSER_ROOT_VERSION
           composer update --no-interaction --no-progress --prefer-dist
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
 
@@ -174,7 +174,7 @@ jobs:
       - name: Upload the preview
         id: upload
         if: ${{ !cancelled() && hashFiles(format('{0}/index.html', env.OUT)) != '' }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ steps.theme.outputs.artifact }}
           path: ${{ env.OUT }}
@@ -212,7 +212,7 @@ jobs:
 
       - name: Upload preview.json for the comment
         if: ${{ !cancelled() && steps.upload.outputs.artifact-url != '' }}
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: theme-preview-comment
           path: ${{ runner.temp }}/comment/preview.json
