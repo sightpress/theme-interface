@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.1](https://github.com/sightpress/theme-interface/compare/0.4.0...0.4.1) (2026-12-11)
+
+
+### Bug fixes
+
+* the theme preview workflow takes the locale and theme id through the environment (H-1.1) ([#19](https://github.com/sightpress/theme-interface/issues/19)) ([c2ef82b](https://github.com/sightpress/theme-interface/commit/c2ef82b21f4a0e3b04e3fcd45c89cd9d3a451f94))
+
 ## [0.4.0](https://github.com/sightpress/theme-interface/compare/0.3.0...0.4.0) (2026-12-03)
 
 
