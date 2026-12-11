@@ -107,7 +107,9 @@ jobs:
       - name: Render the preview page and take the screenshots
         env:
           NODE_PATH: ${{ github.workspace }}/build/theme-preview-tools/node_modules
-        run: vendor/bin/sightpress-theme theme:preview . --out="$OUT" --locale="${{ inputs.locale }}" --screenshot
+          # Through the environment, never written into the script: the calling workflow chooses it.
+          PREVIEW_LOCALE: ${{ inputs.locale }}
+        run: vendor/bin/sightpress-theme theme:preview . --out="$OUT" --locale="$PREVIEW_LOCALE" --screenshot
 
       - name: Scan the preview page with axe in light, dark and forced-colors mode
         id: axe
@@ -159,9 +161,12 @@ jobs:
 
       - name: Add the README
         if: ${{ !cancelled() && hashFiles(format('{0}/index.html', env.OUT)) != '' }}
+        env:
+          # Read from the theme's own files, so through the environment, never written into the script.
+          THEME_ID: ${{ steps.theme.outputs.id }}
         run: |
           cat > "$OUT/README.txt" <<EOF
-          Preview of the theme ${{ steps.theme.outputs.id }}, built from commit ${HEAD_SHA}.
+          Preview of the theme ${THEME_ID}, built from commit ${HEAD_SHA}.
 
           Unzip this folder and open index.html in any browser. It works offline: nothing in it
           loads anything from the internet.
